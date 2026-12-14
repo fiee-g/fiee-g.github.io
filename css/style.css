@@ -185,6 +185,22 @@ a.card:hover { transform: translateY(-3px); border-color: var(--primary-strong);
 .links { list-style: none; padding: 0 !important; }
 .links li { margin-bottom: 8px; }
 
+/* 2×2 分块网格 */
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cell {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  color: var(--text);
+}
+a.cell:hover { border-color: var(--primary-strong); color: var(--text); }
+.cell h3 { margin: 0 0 6px; font-size: 17px; }
+.cell p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .cells { grid-template-columns: 1fr; } }
+
 /* 数据统计 */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
 .stat {

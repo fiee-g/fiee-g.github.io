@@ -57,6 +57,26 @@ function renderItem(item) {
     return grid;
   }
 
+  if (type === "cells") {
+    const grid = make("div", "cells");
+    (item.content || []).forEach(function (cell) {
+      const inner = "<h3>" + esc(cell.title) + "</h3><p>" + esc(cell.desc || "") + "</p>";
+      if (cell.link) {
+        const a = make("a", "cell");
+        a.href = cell.link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = inner;
+        grid.appendChild(a);
+      } else {
+        const div = make("div", "cell");
+        div.innerHTML = inner;
+        grid.appendChild(div);
+      }
+    });
+    return grid;
+  }
+
   if (type === "tags") {
     const tags = make("div", "tags");
     (item.content || []).forEach(function (t) {

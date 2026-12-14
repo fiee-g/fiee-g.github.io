@@ -146,7 +146,15 @@ const PUBLIC_CONTENT = {
         { type: "subheading", content: "申论" },
         { type: "shenlun" },
         { type: "subheading", content: "报名信息汇总" },
-        { type: "text", content: "考公 / 事业单位报名信息汇总（报名时间、报名条件、报名流程等，内容待补充）。" },
+        {
+          type: "cells",
+          content: [
+            { title: "国家公务员考试", desc: "报名时间、报考条件、流程（待补充）。", link: "" },
+            { title: "省级公务员考试", desc: "报名时间、报考条件、流程（待补充）。", link: "" },
+            { title: "事业单位招聘", desc: "报名时间、报考条件、流程（待补充）。", link: "" },
+            { title: "选调生", desc: "报名时间、报考条件、流程（待补充）。", link: "" },
+          ],
+        },
       ],
     },
   ],
