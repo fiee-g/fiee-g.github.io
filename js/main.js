@@ -21,6 +21,12 @@ function renderItem(item) {
     return p;
   }
 
+  if (type === "subheading") {
+    const h3 = make("h3", "subheading");
+    h3.textContent = item.content;
+    return h3;
+  }
+
   if (type === "list") {
     const ul = make("ul");
     (item.content || []).forEach(function (line) {
@@ -109,7 +115,48 @@ function renderItem(item) {
     return stats;
   }
 
+  if (type === "shenlun") {
+    return renderShenlun();
+  }
+
   return null;
+}
+
+function renderShenlun() {
+  const wrap = make("div", "shenlun");
+  const data = (typeof SHENLUN_PUSH !== "undefined") ? SHENLUN_PUSH : null;
+  if (!data || !data.categories || !data.categories.length) {
+    const p = make("p", "muted");
+    p.textContent = "（每日推送尚未生成）";
+    wrap.appendChild(p);
+    return wrap;
+  }
+  data.categories.forEach(function (cat) {
+    const block = make("div", "shenlun-cat");
+    const title = make("div", "shenlun-cat-title");
+    title.textContent = cat.name;
+    block.appendChild(title);
+    if (!cat.items || !cat.items.length) {
+      const empty = make("p", "muted small");
+      empty.textContent = "（暂无）";
+      block.appendChild(empty);
+    } else {
+      const ul = make("ul", "shenlun-list");
+      cat.items.forEach(function (it) {
+        const li = make("li");
+        if (it.url) {
+          li.innerHTML = '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" +
+            (it.summary ? ' <span class="muted small">— ' + esc(it.summary) + "</span>" : "");
+        } else {
+          li.textContent = it.title;
+        }
+        ul.appendChild(li);
+      });
+      block.appendChild(ul);
+    }
+    wrap.appendChild(block);
+  });
+  return wrap;
 }
 
 function getPageIndex() {

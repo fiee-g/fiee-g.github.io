@@ -150,6 +150,14 @@ const PUBLIC_CONTENT = {
         { type: "tags", content: ["优秀干部", "优秀团员", "大学生创新训练计划（国家级）", "团学课题重点项目", "大学英语四级"] },
       ],
     },
+    {
+      title: "上岸",
+      items: [
+        { type: "text", content: "公务员 / 事业单位备考专区。每日自动推送《半月谈》时政文章，按办刊宗旨「时事政策顾问，学习生活益友」分类整理，供申论学习参考。" },
+        { type: "subheading", content: "申论" },
+        { type: "shenlun" },
+      ],
+    },
   ],
 
   contact: {

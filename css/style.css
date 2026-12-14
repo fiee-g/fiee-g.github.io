@@ -230,6 +230,24 @@ a.card:hover { transform: translateY(-3px); border-color: var(--primary-strong);
   font-size: 14px;
 }
 
+/* ---------- 上岸 · 申论 ---------- */
+.subheading {
+  font-size: 17px;
+  margin: 6px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--primary);
+  font-weight: 700;
+}
+.shenlun-cat { margin-bottom: 16px; }
+.shenlun-cat-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--primary-strong);
+  margin-bottom: 6px;
+}
+.shenlun-list { list-style: none; padding: 0 !important; }
+.shenlun-list li { margin-bottom: 6px; }
+
 /* ---------- 登录卡片（私密页） ---------- */
 .login-card {
   background: var(--surface);
