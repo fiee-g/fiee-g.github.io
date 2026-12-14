@@ -8,6 +8,16 @@
 
   function getEl(id) { return document.getElementById(id); }
 
+  // 返回上一页（不刷新）；无历史时回首页兜底
+  const backBtn = getEl("back-btn");
+  if (backBtn) {
+    backBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (window.history.length > 1) window.history.back();
+      else location.href = "index.html";
+    });
+  }
+
   const params = new URLSearchParams(location.search);
   const articleId = params.get("id") || "";
   const article = (window.SHENLUN_ARTICLES || []).find(function (a) {
