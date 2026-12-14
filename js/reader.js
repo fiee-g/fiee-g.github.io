@@ -20,7 +20,7 @@
 
   const params = new URLSearchParams(location.search);
   const articleId = params.get("id") || "";
-  const article = (window.SHENLUN_ARTICLES || []).find(function (a) {
+  const article = (typeof SHENLUN_ARTICLES !== "undefined" ? SHENLUN_ARTICLES : []).find(function (a) {
     return a.id === articleId;
   });
 
