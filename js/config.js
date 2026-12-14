@@ -146,9 +146,9 @@ const PUBLIC_CONTENT = {
         {
           type: "panels",
           content: [
-            { title: "申论", items: [{ type: "shenlun" }] },
+            { title: "半月谈", items: [{ type: "shenlun" }] },
             { title: "报名信息汇总", items: [{ type: "text", content: "报名信息内容待补充。" }] },
-            { title: "待定板块", items: [{ type: "text", content: "（空，待补充）" }] },
+            { title: "人民日报评", items: [{ type: "renmin" }] },
             { title: "待定板块", items: [{ type: "text", content: "（空，待补充）" }] },
           ],
         },

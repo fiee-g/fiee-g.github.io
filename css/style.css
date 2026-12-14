@@ -266,6 +266,23 @@ body.no-sidebar .page { grid-template-columns: 1fr; }
 .shenlun-list { list-style: none; padding: 0 !important; }
 .shenlun-list li { margin-bottom: 6px; }
 
+/* 人民日报评 */
+.renmin-list { list-style: none; padding: 0 !important; }
+.renmin-list li { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+.renmin-list li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.renmin-summary { margin-top: 2px; }
+.tag-mini {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 /* ---------- 登录卡片（私密页） ---------- */
 .login-card {
   background: var(--surface);

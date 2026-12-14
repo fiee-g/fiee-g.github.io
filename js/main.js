@@ -135,6 +135,10 @@ function renderItem(item) {
     return renderShenlun();
   }
 
+  if (type === "renmin") {
+    return renderRenmin();
+  }
+
   return null;
 }
 
@@ -176,6 +180,33 @@ function renderShenlun() {
     }
     wrap.appendChild(block);
   });
+  return wrap;
+}
+
+function renderRenmin() {
+  const wrap = make("div", "renmin");
+  const data = (typeof RENMIN_PUSH !== "undefined") ? RENMIN_PUSH : null;
+  if (!data || !data.items || !data.items.length) {
+    const p = make("p", "muted");
+    p.textContent = "（暂无文章）";
+    wrap.appendChild(p);
+    return wrap;
+  }
+  const ul = make("ul", "renmin-list");
+  data.items.forEach(function (it) {
+    const li = make("li");
+    let inner = "";
+    if (it.url) {
+      inner = '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>";
+    } else {
+      inner = esc(it.title);
+    }
+    if (it.tag) inner += ' <span class="tag-mini">' + esc(it.tag) + "</span>";
+    if (it.summary) inner += ' <div class="renmin-summary muted small">' + esc(it.summary) + "</div>";
+    li.innerHTML = inner;
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
   return wrap;
 }
 
