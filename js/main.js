@@ -57,22 +57,18 @@ function renderItem(item) {
     return grid;
   }
 
-  if (type === "cells") {
+  if (type === "panels") {
     const grid = make("div", "cells");
-    (item.content || []).forEach(function (cell) {
-      const inner = "<h3>" + esc(cell.title) + "</h3><p>" + esc(cell.desc || "") + "</p>";
-      if (cell.link) {
-        const a = make("a", "cell");
-        a.href = cell.link;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.innerHTML = inner;
-        grid.appendChild(a);
-      } else {
-        const div = make("div", "cell");
-        div.innerHTML = inner;
-        grid.appendChild(div);
-      }
+    (item.content || []).forEach(function (panel) {
+      const cell = make("div", "cell");
+      const h = make("h3");
+      h.textContent = panel.title;
+      cell.appendChild(h);
+      (panel.items || []).forEach(function (sub) {
+        const node = renderItem(sub);
+        if (node) cell.appendChild(node);
+      });
+      grid.appendChild(cell);
     });
     return grid;
   }
