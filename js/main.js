@@ -293,6 +293,12 @@ function renderPublic() {
   const introCard = document.querySelector(".intro-card");
   if (introCard) introCard.style.display = single ? "none" : "";
 
+  // 「上岸」单页隐藏左侧“我的信息”栏，只保留内容区
+  document.body.classList.toggle(
+    "no-sidebar",
+    !!(single && sections[single - 1].title === "上岸")
+  );
+
   if (single) {
     document.title = sections[single - 1].title + " · " + SITE_CONFIG.siteName;
     buildSection(sectionsEl, sections[single - 1]);

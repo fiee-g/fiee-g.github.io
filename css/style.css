@@ -230,6 +230,10 @@ a.card:hover { transform: translateY(-3px); border-color: var(--primary-strong);
   font-size: 14px;
 }
 
+/* ---------- 上岸单页：隐藏左侧“我的信息”栏 ---------- */
+body.no-sidebar .sidebar { display: none; }
+body.no-sidebar .page { grid-template-columns: 1fr; }
+
 /* ---------- 上岸 · 申论 ---------- */
 .subheading {
   font-size: 17px;

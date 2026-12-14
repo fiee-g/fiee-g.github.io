@@ -143,9 +143,10 @@ const PUBLIC_CONTENT = {
     {
       title: "上岸",
       items: [
-        { type: "text", content: "公务员 / 事业单位备考专区。每日自动推送《半月谈》时政文章，按办刊宗旨「时事政策顾问，学习生活益友」分类整理，供申论学习参考。" },
         { type: "subheading", content: "申论" },
         { type: "shenlun" },
+        { type: "subheading", content: "报名信息汇总" },
+        { type: "text", content: "考公 / 事业单位报名信息汇总（报名时间、报名条件、报名流程等，内容待补充）。" },
       ],
     },
   ],
