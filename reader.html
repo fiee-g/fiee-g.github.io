@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阅读标注</title>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <style>
+    .reader-topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-topbar .grow { flex: 1; }
+    .reader-wrap { max-width: 760px; margin: 0 auto; padding: 32px 24px 120px; }
+    .reader-wrap h1 { font-size: 26px; line-height: 1.4; margin: 8px 0 10px; }
+    .reader-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+    .reader-tip {
+      background: var(--surface-alt); border: 1px dashed var(--border-strong);
+      border-radius: 10px; padding: 10px 14px; margin: 14px 0 24px;
+    }
+    .article-body { font-size: 17px; line-height: 2; }
+    .article-body p { margin: 0 0 20px; }
+    .article-body mark { background: #ffe58f; color: inherit; padding: 0 2px; border-radius: 3px; }
+    .article-body .hl-line {
+      text-decoration: underline;
+      text-decoration-color: #e53935;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .hl-toolbar {
+      position: fixed; z-index: 50; display: none; align-items: center; gap: 2px;
+      background: #fff; border: 1px solid var(--border-strong); border-radius: 10px;
+      box-shadow: var(--shadow); padding: 4px;
+    }
+    .hl-toolbar button {
+      border: 0; background: transparent; cursor: pointer;
+      font-size: 13px; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+    }
+    .hl-toolbar button:hover { background: var(--primary-soft); }
+  </style>
+</head>
+<body>
+  <header class="container reader-topbar">
+    <a class="btn-ghost" href="index.html">← 返回</a>
+    <span id="cat" class="muted small"></span>
+    <span id="date" class="muted small"></span>
+    <span class="grow"></span>
+    <a id="origin" class="btn-ghost" href="#" target="_blank" rel="noopener">查看原文</a>
+    <button id="clear-all" class="btn-ghost" type="button">清除全部标注</button>
+  </header>
+
+  <main class="reader-wrap">
+    <h1 id="article-title"></h1>
+    <div class="reader-meta" id="meta"></div>
+    <p class="reader-tip muted small">在正文中选中文字即可「🟡 标黄」或「✍️ 划线」做笔记；标注只保存在你当前这台浏览器里，不会公开、也不会同步到网站。</p>
+    <div class="article-body" id="article"></div>
+  </main>
+
+  <div class="hl-toolbar" id="hl-toolbar">
+    <button type="button" data-act="hl">🟡 标黄</button>
+    <button type="button" data-act="line">✍️ 划线</button>
+    <button type="button" data-act="clear">清除</button>
+  </div>
+
+  <script src="js/articles.js?v=1"></script>
+  <script src="js/reader.js?v=1"></script>
+</body>
+</html>

@@ -144,12 +144,16 @@ function renderShenlun() {
       const ul = make("ul", "shenlun-list");
       cat.items.forEach(function (it) {
         const li = make("li");
-        if (it.url) {
-          li.innerHTML = '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>" +
-            (it.summary ? ' <span class="muted small">— ' + esc(it.summary) + "</span>" : "");
+        let inner = "";
+        if (it.id) {
+          inner = '<a class="read-link" href="reader.html?id=' + esc(it.id) + '">' + esc(it.title) + "</a>";
+        } else if (it.url) {
+          inner = '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + "</a>";
         } else {
-          li.textContent = it.title;
+          inner = esc(it.title);
         }
+        if (it.summary) inner += ' <span class="muted small">— ' + esc(it.summary) + "</span>";
+        li.innerHTML = inner;
         ul.appendChild(li);
       });
       block.appendChild(ul);
